@@ -438,10 +438,7 @@ class SettingsActivity : AppCompatActivity() {
             .show()
     }
 
-    private fun updateKeywordsSummary()
-        binding.btnEditKeywords.setOnClickListener { showEditKeywordsDialog() }
-
-        updateSelectedAppsText() {
+    private fun updateSelectedAppsText() {
         val count = prefs.whitelistedPackages.size
         binding.tvSelectedAppsCount.text = if (count > 0) {
             getString(R.string.whitelist_count, count)
@@ -474,10 +471,7 @@ class SettingsActivity : AppCompatActivity() {
             }
             .setPositiveButton(getString(R.string.action_save)) { _, _ ->
                 prefs.whitelistedPackages = currentWhitelist
-                updateKeywordsSummary()
-        binding.btnEditKeywords.setOnClickListener { showEditKeywordsDialog() }
-
-        updateSelectedAppsText()
+                updateSelectedAppsText()
                 Toast.makeText(
                     this,
                     getString(R.string.toast_apps_saved, currentWhitelist.size),
